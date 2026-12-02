@@ -7,6 +7,7 @@ Status: added after 1.0.3. This page describes the automated gates on `main` and
 - **Tests and coverage.** The Linux test job runs `npm test`, then `npm run test:coverage`, which enforces line 95%, branch 85% and function 92% over `src/`.
 - **CodeQL.** JavaScript/TypeScript with the `security-and-quality` query suite. Results appear in the repository Security tab. A finding does not fail the check by default; the check fails only when the analysis itself fails.
 - **Dependency review.** Fails a pull request that introduces a `high` or `critical` vulnerability in a runtime dependency (`fail-on-scopes: runtime`). Development-only dependencies are not gated.
+- **Documented claims.** `npm run check:docs` re-derives the numbers the documentation restates — the scoped `npx` pin, the registered rule count, the coverage thresholds and the CPython budget — and fails when one of them is out of date. The documentation does not restate the test count; `npm test` prints it.
 
 ## On `main` and on a schedule
 

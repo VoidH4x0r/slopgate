@@ -4,6 +4,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+- `scripts/check-docs-claims.mjs` (`npm run check:docs`, part of `npm run verify` and CI) fails when a document restates a fact the repository can compute and the fact is out of date: the scoped `npx` pin, the registered rule count, the coverage thresholds and the CPython scan budget. The `README.md` and `CONTRIBUTING.md` no longer restate the test count, which changes with every added test.
+
 ### Changed
 - The CPython scan budget is 25 s instead of 20 s. Two consecutive CI runs on the same runner class measured 19,237 ms and 18,777 ms, so the old budget failed on runner speed rather than on a regression. The drift checker still fails on any change in corpus digest, file count, high-confidence count or precision; `SLOPGATE_MAX_CPYTHON_MS` overrides the budget locally.
 
