@@ -215,3 +215,46 @@ test('py/noop-test lowers confidence when the test delegates to self helpers', a
   assert.equal(drafts.length, 1);
   assert.equal(drafts[0]?.confidence, 'medium');
 });
+
+test('py/noop-test skips marker decorators, doctests and suite factories', async () => {
+  const sources = [
+    '@pytest.mark.skipif(sys.platform == "win32", reason="posix only")\ndef test_win():\n    go()\n',
+    '@pytest.mark.xfail(reason="known")\ndef test_known():\n    go()\n',
+    '@unittest.skip("later")\ndef test_later():\n    go()\n',
+    'def test_doc():\n    """>>> add(1, 1)\n    2\n    """\n',
+    'def test_suite():\n    return DocTestSuite()\n',
+    'def load_tests(loader, tests, pattern):\n    return tests\n',
+  ];
+  for (const source of sources) {
+    assert.deepEqual(
+      await runRuleOnFile('py/noop-test', source, 'python', 'tests/test_app.py'),
+      [],
+      source,
+    );
+  }
+});
+
+test('py/noop-test and py/tautological-assert ignore other languages', async () => {
+  assert.deepEqual(
+    await runRuleOnFile('py/noop-test', 'func TestX(t *testing.T) {\n}\n', 'go', 'app_test.go'),
+    [],
+  );
+  assert.deepEqual(
+    await runRuleOnFile('py/tautological-assert', 'assert True\n', 'go', 'app.go'),
+    [],
+  );
+});
+
+test('py/tautological-assert walks through every stable operand shape', async () => {
+  const sources = [
+    'assert (x) == (x)\n',
+    'assert self.value == self.value\n',
+    "assert cache['key'] == cache['key']\n",
+    'assert 1 + 1 == 1 + 1\n',
+    'assert -x == -x\n',
+  ];
+  for (const source of sources) {
+    assert.equal((await runRule('py/tautological-assert', source, 'python')).length, 1, source);
+  }
+});
+

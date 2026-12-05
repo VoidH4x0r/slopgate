@@ -147,3 +147,62 @@ test('renderPretty reports a clean run', () => {
   assert.ok(output.includes('no findings'));
   assert.ok(output.includes('0 findings in 0 files'));
 });
+
+test('renderJson omits the help field when a finding has none', () => {
+  const base = findings[0];
+  assert.ok(base);
+  const { help: _help, ...withoutHelp } = base;
+  assert.equal(_help, 'Add it to your manifest.');
+  const parsed = JSON.parse(
+    renderJson({ findings: [withoutHelp], stats, version: '0.1.0', reportRoot: '.', suppressedByComment: 0, baselined: 0, hiddenByConfidence: 0 }),
+  ) as { findings: Array<Record<string, unknown>> };
+  assert.equal('help' in (parsed.findings[0] ?? {}), false);
+});
+
+test('renderSarif falls back to the finding when a rule has no metadata', () => {
+  const base = findings[0];
+  assert.ok(base);
+  const unknown: Finding = { ...base, ruleId: 'py/not-a-rule', confidence: 'medium' };
+  const parsed = JSON.parse(renderSarif([unknown], '0.1.0')) as {
+    runs: Array<{
+      tool: {
+        driver: {
+          rules: Array<{
+            id: string;
+            name: string;
+            fullDescription: { text: string };
+            properties: { confidence: string; tags: string[] };
+          }>;
+        };
+      };
+    }>;
+  };
+  const rule = parsed.runs[0]?.tool.driver.rules[0];
+  assert.equal(rule?.id, 'py/not-a-rule');
+  assert.equal(rule?.name, 'py/not-a-rule');
+  assert.equal(rule?.fullDescription.text, '');
+  assert.equal(rule?.properties.confidence, 'medium');
+  assert.deepEqual(rule?.properties.tags, []);
+});
+
+test('renderPretty colourises when colour is on and names parse errors', () => {
+  const info: Finding = {
+    ...(findings[0] as Finding),
+    severity: 'info',
+    ruleId: 'py/stub-body',
+    help: ' ',
+  };
+  const colour = renderPretty({
+    findings: [info],
+    stats: { ...stats, parseErrors: 2 },
+    suppressedByComment: 0,
+    baselined: 0,
+    hiddenByConfidence: 0,
+    version: '0.1.0',
+    color: true,
+  });
+  assert.ok(colour.includes('\u001b[1m'));
+  assert.ok(colour.includes('info'));
+  assert.ok(colour.includes('2 file(s) had syntax errors'));
+});
+
