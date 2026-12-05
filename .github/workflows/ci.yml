@@ -24,6 +24,7 @@ jobs:
       - run: npm run check:hygiene
       - run: node scripts/check-links.mjs
       - run: npm run check:docs
+      - run: npm run check:imports
       - run: node scripts/set-repo.mjs --self-test
       - run: npm test
       - run: npm run test:coverage
@@ -139,6 +140,7 @@ jobs:
       - run: npm run check:encoding
       - run: npm run check:hygiene
       - run: npm run check:docs
+      - run: npm run check:imports
       - run: npm run typecheck
       - run: npm test
       - run: npm run build

@@ -11,7 +11,7 @@ npm install
 npm test               # the full suite; test:sandbox skips the one git-diff integration test
 npm run test:coverage  # the same suite with line 95 / branch 85 / function 92 thresholds
 npm run typecheck
-npm run verify         # hygiene + typecheck + links + docs claims + coverage + build + self-scan + package check
+npm run verify         # hygiene + typecheck + links + docs claims + imports + coverage + build + self-scan + package check
 npm run build      # emits dist/ used by the published package
 ```
 
