@@ -1,7 +1,7 @@
 import type { ProjectRule, Rule, RuleMeta } from '../types.ts';
 import { createDuplicateRules, createSemanticDuplicateRules } from './duplicates.ts';
 import { goRules } from './go.ts';
-import { pythonRules } from './python.ts';
+import { pythonRules } from './python/index.ts';
 import { rustRules } from './rust.ts';
 import { typescriptRules } from './typescript/index.ts';
 
