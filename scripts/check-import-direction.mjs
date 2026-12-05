@@ -4,9 +4,10 @@
  *
  * The tree already has a layering: `src/types.ts` and `src/ast.ts` are the
  * shared vocabulary, `src/rules/` builds on them, the engine builds on the
- * rules, the reporters format the result, and `src/cli.ts` / `src/mcp.ts` sit on
- * top. Nothing enforced that, so a rule could import the CLI and nobody would
- * notice until the cycle made initialization order depend on the entry point.
+ * rules, the reporters format the result, and `src/cli/` (entry `src/cli.ts`) /
+ * `src/mcp.ts` sit on top. Nothing enforced that, so a rule could import the CLI
+ * and nobody would notice until the cycle made initialization order depend on
+ * the entry point.
  *
  * Cycles are reported for the same reason: ESM tolerates them, but they make the
  * order in which modules initialize depend on which file was imported first.
@@ -34,7 +35,7 @@ const RULES = [
   {
     id: 'rules',
     from: /^src\/rules\//,
-    to: /^src\/(?:cli|mcp|engine|projects)\.ts$|^src\/reporters\//,
+    to: /^src\/(?:cli(?:\.ts$|\/)|mcp\.ts$|engine\.ts$|projects\.ts$)|^src\/reporters\//,
     why: 'a rule receives everything it needs through RuleContext; importing the engine, the CLI, the MCP server or a reporter makes the leaf depend on its caller',
     fix: 'read the value from ctx, or move the parsing helper into src/deps/',
     example: "import { normalizePythonName } from '../deps/python.ts';",
@@ -42,7 +43,7 @@ const RULES = [
   {
     id: 'reporters',
     from: /^src\/reporters\//,
-    to: /^src\/(?:cli|mcp|engine)\.ts$/,
+    to: /^src\/(?:cli(?:\.ts$|\/)|mcp\.ts$|engine\.ts$)/,
     why: 'a reporter is a pure function of the scan result; importing the entry points or the engine ties the output format to the scan that produced it',
     fix: 'take the data as a reporter parameter instead of importing the engine',
     example: "import type { Finding, ScanResult } from '../types.ts';",

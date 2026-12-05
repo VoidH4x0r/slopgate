@@ -35,6 +35,17 @@ test('import direction: a rule may not import the CLI', () => {
   assert.match(problems[0].why, /RuleContext/);
 });
 
+test('import direction: the split CLI modules are still the CLI', () => {
+  const { problems } = check([
+    { file: 'src/cli/scan.ts', source: 'export const run = () => 1;\n' },
+    { file: 'src/rules/phantom.ts', source: "import { run } from '../cli/scan.ts';\n" },
+    { file: 'src/reporters/json.ts', source: "import { run } from '../cli/scan.ts';\n" },
+  ]);
+  assert.equal(problems.length, 2);
+  assert.match(problems[0].claim, /^rules: imports src\/cli\/scan\.ts$/);
+  assert.match(problems[1].claim, /^reporters: imports src\/cli\/scan\.ts$/);
+});
+
 test('import direction: a rule may import the manifest parser', () => {
   const { problems } = check([
     { file: 'src/deps.ts', source: 'export const declared = new Set<string>();\n' },
