@@ -1,5 +1,5 @@
 import type { AstNode } from '../ast.ts';
-import { normalizePythonName } from '../deps.ts';
+import { normalizePythonName } from '../deps/python.ts';
 import {
   DISTRIBUTION_ALIASES,
   IMPLICIT_MODULES,

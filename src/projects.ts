@@ -1,6 +1,7 @@
 import { readdir } from 'node:fs/promises';
 import * as path from 'node:path';
-import { isProjectDir, isProjectDirFromEntries, loadProjectDeps } from './deps.ts';
+import { isProjectDir, isProjectDirFromEntries } from './deps/paths.ts';
+import { loadProjectDeps } from './deps/project.ts';
 import { DEFAULT_IGNORE_DIRS, globToRegExp, matchesAny, toPosix } from './files.ts';
 import type { LanguageId, ProjectDeps } from './types.ts';
 

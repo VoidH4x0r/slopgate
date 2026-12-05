@@ -12,7 +12,7 @@ import {
   type Config,
 } from './config.ts';
 import { diffSince, findRepoRoot, isInDiffWithPrefix, type DiffSet } from './diff.ts';
-import { resolveProjectRoot } from './deps.ts';
+import { resolveProjectRoot } from './deps/paths.ts';
 import { scanProject, type ScanResult } from './engine.ts';
 import { applyFixes } from './fix.ts';
 import { ALL_RULE_METAS } from './rules/index.ts';

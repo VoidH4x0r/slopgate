@@ -14,7 +14,7 @@ import {
   type FailOn,
 } from './config.ts';
 import { assertSafeRef, diffSince, findRepoRoot, isInDiff } from './diff.ts';
-import { resolveProjectRoot, isProjectDir } from './deps.ts';
+import { resolveProjectRoot, isProjectDir } from './deps/paths.ts';
 import { scanProject } from './engine.ts';
 import { applyFixes } from './fix.ts';
 import { serveMcp } from './mcp.ts';

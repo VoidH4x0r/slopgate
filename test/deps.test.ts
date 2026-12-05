@@ -3,15 +3,11 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import * as path from 'node:path';
 import test from 'node:test';
-import {
-  loadProjectDeps,
-  normalizePythonName,
-  parseCargoTomlText,
-  parseGoModText,
-  parsePythonManifestText,
-  requirementName,
-  resolveProjectRoot,
-} from '../src/deps.ts';
+import { parseGoModText } from '../src/deps/go.ts';
+import { resolveProjectRoot } from '../src/deps/paths.ts';
+import { loadProjectDeps } from '../src/deps/project.ts';
+import { normalizePythonName, parsePythonManifestText, requirementName } from '../src/deps/python.ts';
+import { parseCargoTomlText } from '../src/deps/rust.ts';
 import { loadProjectRegistry } from '../src/projects.ts';
 import { FIXTURES } from './helpers.ts';
 
