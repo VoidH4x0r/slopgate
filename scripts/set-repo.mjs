@@ -21,7 +21,7 @@ const FILES_WITH_SLUG = [
   'package.json',
   'README.md',
   'CONTRIBUTING.md',
-  'src/cli.ts',
+  'src/cli/args.ts',
   'src/reporters/sarif.ts',
 ];
 

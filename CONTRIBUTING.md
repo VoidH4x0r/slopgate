@@ -32,7 +32,14 @@ It runs the same files with `--test-isolation=none`, in a single process.
 
 ```
 src/
-  cli.ts            argument parsing, exit codes, output selection
+  cli.ts            entry point: shebang, self-execution guard, re-exports
+  cli/
+    args.ts         flags, Options, help text, parseArgs
+    io.ts           CliIo, defaultIo, writeOut, warn
+    version.ts      the package.json version, with a fallback
+    init.ts         `slopgate init`: .slopgate.json + GitHub Action
+    scan.ts         the scan pipeline: roots, baseline, diff, output, exit code
+    main.ts         command dispatch and exit code
   engine.ts         file discovery → parse → run rules → filter → sort
   parser.ts         tree-sitter runtime + bundled grammars (WASM)
   ast.ts            the non-null AST shape every rule sees
