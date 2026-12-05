@@ -28,6 +28,9 @@ npm run build && node dist/cli.js <path> --fail-on high   # scan something
 ## Verification
 
 - Done = `npm run verify` exits 0 and the pull request shows that output.
+- `main` takes a change only through a pull request with all 14 required checks
+  green, admins included; there is no direct-push path, so one process covers
+  every change that lands.
 - Every behavior change has a test that fails before it.
 - `test:coverage` enforces line 95 / branch 85 / function 92 over `src/`.
 - `check:imports` failing means a design change, not a style fix.
@@ -35,5 +38,10 @@ npm run build && node dist/cli.js <path> --fail-on high   # scan something
 
 ## Human judgement
 
+- Precision before coverage: a missed defect costs less than a finding a reviewer
+  cannot act on. The labeled side is checked — `scripts/check-benchmark-drift.mjs`
+  fails when labeled precision, the high count or a label goes stale, and
+  `benchmark/labels.json` is labelled by hand. "Prefer the miss" itself is not
+  machine-checked.
 - Is a finding a false positive? `benchmark/labels.json` is reviewed by hand.
 - What to build next, and when to release.
