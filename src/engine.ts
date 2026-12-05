@@ -5,7 +5,7 @@ import { asAst } from './ast.ts';
 import { discoverFiles, toPosix } from './files.ts';
 import { getParser } from './parser.ts';
 import { loadProjectRegistry, type ProjectRegistry } from './projects.ts';
-import { resolveProjectRoot } from './deps.ts';
+import { resolveProjectRoot } from './deps/paths.ts';
 import { ALL_RULE_BY_ID, ALL_RULE_METAS, FILE_RULES, createProjectRules } from './rules/index.ts';
 import { confidenceRank, findGitRoot } from './config.ts';
 import { findingFingerprint } from './baseline.ts';

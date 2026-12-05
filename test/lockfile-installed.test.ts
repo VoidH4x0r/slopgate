@@ -4,7 +4,9 @@ import { tmpdir } from 'node:os';
 import * as path from 'node:path';
 import test from 'node:test';
 import { DEFAULT_CONFIG } from '../src/config.ts';
-import { loadProjectDeps, nodeLockNames, pythonLockNames } from '../src/deps.ts';
+import { nodeLockNames } from '../src/deps/node.ts';
+import { loadProjectDeps } from '../src/deps/project.ts';
+import { pythonLockNames } from '../src/deps/python.ts';
 import { scanProject } from '../src/engine.ts';
 
 async function withRepo(files: Record<string, string>): Promise<string> {

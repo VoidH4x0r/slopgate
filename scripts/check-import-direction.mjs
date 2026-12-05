@@ -36,8 +36,8 @@ const RULES = [
     from: /^src\/rules\//,
     to: /^src\/(?:cli|mcp|engine|projects)\.ts$|^src\/reporters\//,
     why: 'a rule receives everything it needs through RuleContext; importing the engine, the CLI, the MCP server or a reporter makes the leaf depend on its caller',
-    fix: 'read the value from ctx, or move the parsing helper into src/deps.ts',
-    example: "import { isDeclaredPython } from '../deps.ts';",
+    fix: 'read the value from ctx, or move the parsing helper into src/deps/',
+    example: "import { normalizePythonName } from '../deps/python.ts';",
   },
   {
     id: 'reporters',

@@ -37,7 +37,14 @@ src/
   parser.ts         tree-sitter runtime + bundled grammars (WASM)
   ast.ts            the non-null AST shape every rule sees
   files.ts          walking, ignore defaults, glob matcher
-  deps.ts           manifest parsing (Python, Node, Go, Rust), aliases, workspaces, go.work, Cargo
+  deps/             dependency manifests and the project-root walk
+    fs.ts           exists / readIfExists / readDirSafe / tryParseJson
+    paths.ts        project markers, isProjectDir, resolveProjectRoot
+    python.ts       pyproject/requirements/lockfile parsing, PythonDeps
+    go.ts           go.mod / go.work parsing, GoDeps
+    rust.ts         Cargo.toml parsing, RustDeps
+    node.ts         tsconfig aliases, workspaces, Node lockfiles
+    project.ts      loadProjectDeps — all four languages at once
   projects.ts       lazy per-file project registry + local-module index
   index.ts          stable public API surface (scanProject, config, rule metadata)
   config.ts         .slopgate.json schema and defaults
