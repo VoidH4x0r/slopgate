@@ -9,7 +9,7 @@ Every rule runs on a real AST (tree-sitter), reports a **confidence**, and has a
 
 | Rule | Language | Severity | Confidence |
 | --- | --- | --- | --- |
-| [`py/phantom-import`](#pyphantom-import) | Python | error | high (medium in test files) |
+| [`py/phantom-import`](#pyphantom-import) | Python | error | high / medium |
 | [`py/noop-test`](#pynoop-test) | Python | warning | high / medium |
 | [`py/tautological-assert`](#pytautological-assert) | Python | warning | high |
 | [`py/stub-body`](#pystub-body) | Python | warning | high / medium / low |
@@ -63,7 +63,9 @@ except ImportError:
     ujson = None
 ```
 
-**Precision controls.** Import-name to distribution-name map (`yaml` -> `pyyaml`, `PIL` -> `pillow`, plus dotted prefixes such as `google.protobuf`), local-module discovery from the repository layout (every module stem, not just top-level), `try/except ImportError` / `except (ImportError, ...)` detection, `if TYPE_CHECKING:` imports ignored, imports under platform/version guards (`sys.platform`, `os.name`, `sys.version_info`, `six.PY2`, ...) ignored, `_`-prefixed C-extension modules (`_socket`, `_winapi`) ignored, `ignoreModules` config, and **medium confidence inside test files**, where `sys.path` monkey-patching is common.
+**Precision controls.** Import-name to distribution-name map (`yaml` -> `pyyaml`, `PIL` -> `pillow`, plus dotted prefixes such as `google.protobuf`), local-module discovery from the repository layout (every module stem, not just top-level), `try/except ImportError` / `except (ImportError, ...)` detection, `if TYPE_CHECKING:` imports ignored, imports under platform/version guards (`sys.platform`, `os.name`, `sys.version_info`, `six.PY2`, ...) ignored, `_`-prefixed C-extension modules (`_socket`, `_winapi`) ignored, and `ignoreModules` config.
+
+**Confidence.** The finding is `high` only when nothing in the repository accounts for the import. It drops to `medium` — the import is real, but a fresh checkout may not reproduce it — when a lockfile pins the distribution (`uv.lock`, `poetry.lock`, `pdm.lock`, `Pipfile.lock`; transitive and extra-installed packages are pinned there but not declared directly), when another project in the same repository declares it, or when the file is a test module, where `sys.path` monkey-patching is common.
 
 ---
 
@@ -192,7 +194,7 @@ Only the same-block case is reported. Test files are skipped — generators ther
 
 Also ignored: URL specifiers (`https://unpkg.com/...`), virtual-module schemes, asset imports, and `require()` calls inside a `try` block (the optional-dependency idiom). Custom `vite.config` `resolve.alias` entries are not parsed yet; put them in a tsconfig `paths` map for now.
 
-If the package **is** installed under `node_modules` the finding is `medium` ("undeclared"). If it is not installed at all, it is `high` ("phantom"), except inside test files, where it is also `medium`.
+**Confidence.** The finding is `high` ("phantom") only when nothing in the repository accounts for the package. It drops to `medium` ("undeclared") — the import resolves here, but a fresh install of this package may not reproduce it — when the package **is** installed under `node_modules`, when another package in the same repository declares it, or when the file is a test file.
 
 ---
 
