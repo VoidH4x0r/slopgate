@@ -5,6 +5,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
+- `npm run check:docs` also verifies the benchmark headline. The status line in `docs/benchmark.md`, the README measurement sentence and table rows, the precision FAQ, the label sentence, the Chinese summary and the roadmap baseline row are compared with `benchmark/results.json` and `benchmark/labels.json`; a number that no longer matches fails `verify`, and deleting the status line fails instead of passing silently.
 - `scripts/check-docs-claims.mjs` (`npm run check:docs`, part of `npm run verify` and CI) fails when a document restates a fact the repository can compute and the fact is out of date: the scoped `npx` pin, the registered rule count, the coverage thresholds and the CPython scan budget. The `README.md` and `CONTRIBUTING.md` no longer restate the test count, which changes with every added test.
 
 ### Changed
