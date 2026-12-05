@@ -3,7 +3,7 @@ import { createDuplicateRules, createSemanticDuplicateRules } from './duplicates
 import { goRules } from './go.ts';
 import { pythonRules } from './python.ts';
 import { rustRules } from './rust.ts';
-import { typescriptRules } from './typescript.ts';
+import { typescriptRules } from './typescript/index.ts';
 
 /** Per-file rules. */
 export const FILE_RULES: readonly Rule[] = [...pythonRules, ...typescriptRules, ...goRules, ...rustRules];

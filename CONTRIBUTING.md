@@ -54,7 +54,12 @@ src/
   diff.ts           git diff → changed lines
   rules/
     python.ts       Python file rules
-    typescript.ts   TS/JS file rules
+    typescript/     TS/JS file rules
+      imports.ts    specifier handling behind ts/phantom-import
+      assertions.ts node:assert recognition shared by the test rules
+      tests.ts      ts/noop-test and ts/tautological-assert
+      bodies.ts     ts/stub-function, ts/swallowed-exception, ts/dead-branch, ts/unreachable
+      index.ts      the rule list, in reporting order
     go.ts            Go file rules
     rust.ts          Rust file rules
     duplicates.ts   cross-file duplicate-block rules
@@ -69,7 +74,7 @@ fixtures/           small repositories used by the integration tests
 
 ## Adding a rule
 
-1. Add the rule to `src/rules/python.ts`, `src/rules/typescript.ts`, `src/rules/go.ts` or `src/rules/rust.ts`. Cross-file rules use the `ProjectRule` API in `src/rules/duplicates.ts` and must be registered in `PROJECT_RULES` in `src/rules/index.ts`; `ALL_RULE_METAS` must include every rule for `slopgate rules`, config validation and SARIF.
+1. Add the rule to `src/rules/python.ts`, `src/rules/typescript/`, `src/rules/go.ts` or `src/rules/rust.ts`. Cross-file rules use the `ProjectRule` API in `src/rules/duplicates.ts` and must be registered in `PROJECT_RULES` in `src/rules/index.ts`; `ALL_RULE_METAS` must include every rule for `slopgate rules`, config validation and SARIF.
 
 ```ts
 const noReturnValue: Rule = {
