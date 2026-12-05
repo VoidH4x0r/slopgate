@@ -22,6 +22,10 @@ All notable changes to this project are documented here. The format follows [Kee
 - The CPython scan budget is 25 s instead of 20 s. Two consecutive CI runs on the same runner class measured 19,237 ms and 18,777 ms, so the old budget failed on runner speed rather than on a regression. The drift checker still fails on any change in corpus digest, file count, high-confidence count or precision; `SLOPGATE_MAX_CPYTHON_MS` overrides the budget locally.
 
 ### Fixed
+- `src/diff.ts` no longer guards a lookup with a condition that is always true at that point: the hunk parser has already skipped the lines where the file is unknown.
+- `scripts/set-repo.mjs` counts the placeholder replacements by splitting on the slug instead of building a regular expression out of it, so a slug cannot change the counting regex.
+- `scripts/benchmark.mjs` reads the previous results file without an existence check first, so the check and the later write cannot disagree about which file they mean. A missing file still means "no previous run"; a corrupt one still stops the run.
+- `test/rules-go.test.ts` asserts on the finding message with `includes` instead of an unanchored regular expression, which is what the assertion meant.
 - Two open code-scanning alerts on `src/deps.ts` are fixed: the requirements-file name matcher no longer uses a regular expression whose overlapping alternatives backtrack quadratically on a long `-requirements-…` name, and a tsconfig `paths` alias is built by slicing the key instead of passing a directory name as a `String.replace` replacement pattern, where `$&` would have expanded. Ordinary file names and alias values resolve exactly as before.
 - `docs/rules.md` documented only the test-file demotion for `py/phantom-import` and `ts/phantom-import`. Both rules have shipped three demotions since 1.0.4 — a package a lockfile pins or a sibling project declares, and a test file — so the prose now states all three and matches the confidence the code emits.
 

@@ -184,8 +184,15 @@ async function main() {
   const packageJson = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const outPath = path.resolve(ROOT, options.out);
   // Read the baseline before the new results overwrite it. The guard is opt-in
-  // and only meaningful for repeated runs on the same machine.
-  const previous = existsSync(outPath) ? JSON.parse(readFileSync(outPath, 'utf8')) : undefined;
+  // and only meaningful for repeated runs on the same machine. Reading without
+  // an existence check avoids a check-then-read race: a missing file is the only
+  // case that means "no previous run", a corrupt one still stops the run.
+  let previous;
+  try {
+    previous = JSON.parse(readFileSync(outPath, 'utf8'));
+  } catch (error) {
+    if (error?.code !== 'ENOENT') throw error;
+  }
   const report = {
     schemaVersion: 2,
     generatedAt: new Date().toISOString(),

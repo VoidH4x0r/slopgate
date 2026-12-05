@@ -57,6 +57,11 @@ function parseArgs(argv) {
   return { repoUrl: repoUrl.replace(/\/+$/, ''), write: argv.includes('--write'), branch: BRANCH };
 }
 
+/** Occurrences of a literal needle. Counting by splitting avoids building a regular expression out of the slug. */
+function countOccurrences(text, needle) {
+  return needle === '' ? 0 : text.split(needle).length - 1;
+}
+
 function selfTest() {
   const cases = [
     ['[docs](docs/rules.md)', '[docs](https://github.com/o/r/blob/main/docs/rules.md)'],
@@ -76,7 +81,20 @@ function selfTest() {
       process.exit(1);
     }
   }
-  console.log(`set-repo self-test: ${cases.length} cases pass`);
+  const counting = [
+    ['a.com/x b.com/x', 'a.com/x', 1],
+    ['x x x', 'x', 3],
+    ['none', 'x', 0],
+    ['anything', '', 0],
+  ];
+  for (const [text, needle, expected] of counting) {
+    const actual = countOccurrences(text, needle);
+    if (actual !== expected) {
+      console.error(`self-test failed\n  text:     ${text}\n  needle:   ${needle}\n  expected: ${expected}\n  actual:   ${actual}`);
+      process.exit(1);
+    }
+  }
+  console.log(`set-repo self-test: ${cases.length + counting.length} cases pass`);
 }
 
 function main() {
@@ -92,7 +110,7 @@ function main() {
     const original = readFileSync(file, 'utf8');
     let updated = original.split(PLACEHOLDER).join(slug);
     if (relative === 'README.md') updated = rewriteMarkdownLinks(updated, repoUrl);
-    const changes = updated === original ? 0 : (updated.match(new RegExp(slug.replace(/[/.]/g, '\\$&'), 'g')) ?? []).length;
+    const changes = updated === original ? 0 : countOccurrences(updated, slug);
     total += changes;
     if (updated === original) continue;
     if (write) {
