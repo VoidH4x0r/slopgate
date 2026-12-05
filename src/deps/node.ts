@@ -219,7 +219,7 @@ async function loadTsconfigAliases(root: string): Promise<string[]> {
           if (!target.endsWith('/*')) continue;
           const base = path.resolve(config.baseUrl ?? config.baseDir, target.slice(0, -2));
           for (const local of await localWildcardPaths(base)) {
-            if (local) aliases.add(`=${key.replace('*', local)}`);
+            if (local) aliases.add(`=${key.slice(0, -1)}${local}`);
           }
         }
       } else {

@@ -58,6 +58,31 @@ test('tsconfig @* / ~* wildcard keys match prefixes', async () => {
   }
 });
 
+test('a directory named after a replacement pattern still becomes an alias', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'slopgate-tsconfig-dollar-'));
+  try {
+    await mkdir(path.join(dir, 'src'), { recursive: true });
+    await writeFile(
+      path.join(dir, 'tsconfig.json'),
+      JSON.stringify({ compilerOptions: { baseUrl: '.', paths: { '@app/*': ['src/*'] } } }),
+      'utf8',
+    );
+    await writeFile(path.join(dir, 'package.json'), '{"name":"dollar","version":"0.0.0"}\n', 'utf8');
+    await writeFile(path.join(dir, 'src', '$&foo.ts'), 'export const foo = 1;\n', 'utf8');
+    await writeFile(path.join(dir, 'app.ts'), "import { foo } from '@app/$&foo';\nvoid foo;\n", 'utf8');
+    const result = await scanProject({
+      root: dir,
+      config: { ...DEFAULT_CONFIG, include: ['**/*.ts'], exclude: [] },
+    });
+    assert.equal(
+      result.findings.filter((finding) => finding.ruleId === 'ts/phantom-import').length,
+      0,
+    );
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
 test('child paths replace inherited paths instead of merging', async () => {
   const dir = await mkdtemp(path.join(tmpdir(), 'slopgate-tsconfig-replace-'));
   try {

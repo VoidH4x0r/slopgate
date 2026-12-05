@@ -142,9 +142,12 @@ export function parsePythonManifestText(fileName: string, text: string): string[
   const names: string[] = [];
   const base = path.basename(fileName).toLowerCase();
   const normalizedPath = fileName.replace(/\\/g, '/').toLowerCase();
+  const requirementsStem =
+    base.endsWith('.txt') || base.endsWith('.in') ? base.slice(0, base.lastIndexOf('.')) : '';
   const requirementsFile =
     (base.startsWith('requirements') ||
-      /(?:^|-)(?:requirements|requirements-[^/]+)\.(?:txt|in)$/i.test(base) ||
+      requirementsStem.endsWith('-requirements') ||
+      requirementsStem.includes('-requirements-') ||
       normalizedPath.startsWith('requirements/') ||
       normalizedPath.includes('/requirements/')) &&
     (base.endsWith('.txt') || base.endsWith('.in'));
