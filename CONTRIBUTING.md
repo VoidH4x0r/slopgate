@@ -101,7 +101,7 @@ const noReturnValue: Rule = {
 ```
 
 2. Register it in the exported array at the bottom of the file.
-3. Add **both** a positive and a negative test to `test/rules-python.test.ts` or `test/rules-typescript.test.ts`. The negative test is the important one.
+3. Add **both** a positive and a negative test to the matching file — `test/rules-python-imports.test.ts`, `test/rules-python-tests.test.ts` or `test/rules-python-bodies.test.ts` for Python, `test/rules-typescript.test.ts` for TypeScript. The negative test is the important one.
 4. Document it in `docs/rules.md` with a bad example and a good example.
 5. If it changes the demo output, update the table in `README.md`.
 
