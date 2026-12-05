@@ -11,11 +11,14 @@ npm install
 npm test               # the full suite; test:sandbox skips the one git-diff integration test
 npm run test:coverage  # the same suite with line 95 / branch 85 / function 92 thresholds
 npm run typecheck
-npm run verify         # hygiene + typecheck + links + docs claims + imports + coverage + build + self-scan + package check
+npm run lint           # ESLint 10 + typescript-eslint over src/, test/, scripts/ and the extension
+npm run verify         # hygiene + typecheck + links + docs claims + imports + lint + coverage + build + self-scan + package check
 npm run build      # emits dist/ used by the published package
 ```
 
 Node **23.6+** is required to run the test suite from source (native TypeScript execution). On Node 22.8–23.5 the same suite works if you also pass `--experimental-strip-types`. The published CLI itself supports Node 20+. The CI `runtime` jobs run it on Node 20 and 22, but the source test suite only runs on Node 24.
+
+Two TypeScript compilers are installed on purpose. TypeScript 7 is the native compiler and ships no JavaScript API, which `typescript-eslint` needs, so `package.json` aliases `@typescript/typescript6` to the `typescript` name and the native compiler to `typescript7`. `tsc` (TypeScript 7) does `typecheck` and `build`; `npm run typecheck:compat` runs the 6.0 compiler over the same tree. Do not remove either alias without checking that `npm run lint` still starts.
 
 If you are running inside a sandbox that blocks child processes (some agent harnesses do), use:
 

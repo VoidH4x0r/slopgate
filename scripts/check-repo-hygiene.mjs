@@ -58,7 +58,7 @@ function trackedFiles() {
       .split('\0')
       .filter((file) => file.length > 0);
   } catch (error) {
-    throw new Error(`repository hygiene requires a Git checkout: ${error.message}`);
+    throw new Error(`repository hygiene requires a Git checkout: ${error.message}`, { cause: error });
   }
 }
 

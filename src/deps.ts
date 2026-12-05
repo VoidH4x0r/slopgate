@@ -688,7 +688,6 @@ export function parseCargoTomlText(text: string): { crateName?: string; libraryN
     const sectionMatch = /^\[([^\]]+)\]$/.exec(line);
     if (sectionMatch?.[1]) {
       section = sectionMatch[1].trim();
-      sectionDependency = undefined;
       const dependencyTable =
         /^(?:workspace\.)?(?:target\..+\.)?(?:dev-dependencies|build-dependencies|dependencies)(?:\.(.+))?$/.exec(
           section,

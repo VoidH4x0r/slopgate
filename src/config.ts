@@ -171,7 +171,7 @@ export async function loadConfig(root: string): Promise<LoadedConfig> {
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code === 'ENOENT') continue;
       if (error instanceof SyntaxError) {
-        throw new Error(`${name} is not valid JSON (${error.message})`);
+        throw new Error(`${name} is not valid JSON (${error.message})`, { cause: error });
       }
       throw error;
     }

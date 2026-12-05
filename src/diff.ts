@@ -82,7 +82,7 @@ async function git(root: string, args: readonly string[]): Promise<string> {
     return stdout;
   } catch (error) {
     const message = (error as { stderr?: string }).stderr?.trim() || (error as Error).message;
-    throw new Error(`git ${args.join(' ')} failed: ${message}`);
+    throw new Error(`git ${args.join(' ')} failed: ${message}`, { cause: error });
   }
 }
 
