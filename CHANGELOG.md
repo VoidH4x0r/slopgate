@@ -15,6 +15,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - The CPython scan budget is 25 s instead of 20 s. Two consecutive CI runs on the same runner class measured 19,237 ms and 18,777 ms, so the old budget failed on runner speed rather than on a regression. The drift checker still fails on any change in corpus digest, file count, high-confidence count or precision; `SLOPGATE_MAX_CPYTHON_MS` overrides the budget locally.
 
 ### Fixed
+- Two open code-scanning alerts on `src/deps.ts` are fixed: the requirements-file name matcher no longer uses a regular expression whose overlapping alternatives backtrack quadratically on a long `-requirements-…` name, and a tsconfig `paths` alias is built by slicing the key instead of passing a directory name as a `String.replace` replacement pattern, where `$&` would have expanded. Ordinary file names and alias values resolve exactly as before.
 - `docs/rules.md` documented only the test-file demotion for `py/phantom-import` and `ts/phantom-import`. Both rules have shipped three demotions since 1.0.4 — a package a lockfile pins or a sibling project declares, and a test file — so the prose now states all three and matches the confidence the code emits.
 
 ## [1.0.4] - 2026-11-26

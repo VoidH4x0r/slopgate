@@ -39,6 +39,23 @@ test('parsePythonManifestText reads requirements.txt', () => {
   assert.deepEqual(names.sort(), ['flask', 'requests', 'uvicorn']);
 });
 
+test('parsePythonManifestText reads hyphenated requirements file names', () => {
+  const text = 'requests>=2\n';
+  assert.deepEqual(parsePythonManifestText('dev-requirements.txt', text), ['requests']);
+  assert.deepEqual(parsePythonManifestText('test-requirements.in', text), ['requests']);
+  assert.deepEqual(parsePythonManifestText('requirements-dev.txt', text), ['requests']);
+  assert.deepEqual(parsePythonManifestText('foo-requirements-bar.txt', text), ['requests']);
+  assert.deepEqual(parsePythonManifestText('xrequirements.txt', text), []);
+});
+
+test('a long requirements-like file name does not backtrack quadratically', () => {
+  const hostile = `${'-requirements'.repeat(8000)}.py`;
+  const started = performance.now();
+  assert.deepEqual(parsePythonManifestText(hostile, 'requests\n'), []);
+  const elapsed = performance.now() - started;
+  assert.ok(elapsed < 100, `file-name matching took ${elapsed.toFixed(1)} ms`);
+});
+
 test('parsePythonManifestText reads requirements.in and environment.yml', () => {
   assert.deepEqual(
     parsePythonManifestText('requirements.in', 'django>=5\ncelery\n').sort(),
