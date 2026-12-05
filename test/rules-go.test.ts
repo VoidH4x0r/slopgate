@@ -6,7 +6,7 @@ test('go/phantom-import reports unresolved external modules', async () => {
   const deps = makeDeps({ goModule: 'example.com/demo', goManifests: ['go.mod'] });
   const drafts = await runRule('go/phantom-import', 'package main\n\nimport "github.com/nope/pkg"\n', 'go', deps);
   assert.equal(drafts.length, 1);
-  assert.match(drafts[0]?.message ?? '', /github.com\/nope\/pkg/);
+  assert.ok((drafts[0]?.message ?? '').includes('github.com/nope/pkg'));
 });
 
 test('go/phantom-import rejects fabricated children of stdlib roots', async () => {

@@ -164,7 +164,7 @@ export function parseUnifiedDiff(stdout: string): DiffSet {
     newRemaining = hunk[4] === undefined ? 1 : Number.parseInt(hunk[4], 10);
     newLine = Number.parseInt(hunk[3], 10);
     if (!Number.isFinite(newLine)) continue;
-    store = currentFile ? set.lines.get(currentFile) : undefined;
+    store = set.lines.get(currentFile);
   }
   return set;
 }
