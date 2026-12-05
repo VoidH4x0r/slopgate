@@ -5,7 +5,6 @@ import {
   descendantsOfType,
   endOf,
   hasCommentBetween,
-  isComment,
   isTestPath,
   snippetOf,
   startOf,

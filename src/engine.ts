@@ -1,7 +1,7 @@
 import { readFile, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import * as path from 'node:path';
-import { asAst, type AstNode } from './ast.ts';
+import { asAst } from './ast.ts';
 import { discoverFiles, toPosix } from './files.ts';
 import { getParser } from './parser.ts';
 import { loadProjectRegistry, type ProjectRegistry } from './projects.ts';
@@ -14,7 +14,6 @@ import { isSuppressed, readSuppressions, type Suppressions } from './suppress.ts
 import type { Config } from './config.ts';
 import type {
   Finding,
-  ProjectDeps,
   RuleContext,
   RuleDraft,
   ProjectFindingDraft,

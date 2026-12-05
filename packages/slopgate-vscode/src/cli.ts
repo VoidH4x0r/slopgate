@@ -96,7 +96,7 @@ export async function runSlopgate(
     // `slopgate` exits 1 when findings exist; the JSON payload is still on stdout.
     const stdout = (error as { stdout?: string }).stdout ?? '';
     if (stdout.trim().length > 0) return parseScanPayload(stdout);
-    throw new Error((error as Error).message);
+    throw new Error((error as Error).message, { cause: error });
   }
 }
 

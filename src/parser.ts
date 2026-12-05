@@ -45,6 +45,7 @@ export async function getParser(language: LanguageId): Promise<Parser> {
         `could not load grammar for ${language} (${wasm}). ` +
           'If you installed from source, run `npm install` first. ' +
           `Underlying error: ${(error as Error).message}`,
+        { cause: error },
       );
     }
     const parser = new Parser();

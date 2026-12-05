@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-// @ts-ignore -- plain ESM helper, no declaration file
+// @ts-expect-error -- plain ESM helper, no declaration file
 import { compareDurations } from '../scripts/benchmark-perf.mjs';
 
 function result(corpora: Array<{ name: string; durationMs: number }>) {

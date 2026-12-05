@@ -48,7 +48,7 @@ export async function loadBaseline(file: string): Promise<BaselineFile | undefin
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') return undefined;
     if ((error as NodeJS.ErrnoException).code === 'EISDIR') {
-      throw new Error(`${file} is a directory, not a baseline file`);
+      throw new Error(`${file} is a directory, not a baseline file`, { cause: error });
     }
     throw error;
   }
@@ -76,7 +76,7 @@ export async function loadBaseline(file: string): Promise<BaselineFile | undefin
         })),
     };
   } catch (error) {
-    throw new Error(`${file} is not a valid baseline (${(error as Error).message})`);
+    throw new Error(`${file} is not a valid baseline (${(error as Error).message})`, { cause: error });
   }
 }
 

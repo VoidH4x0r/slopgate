@@ -37,7 +37,9 @@
     "bench": "node scripts/benchmark.mjs",
     "demo:gif": "node scripts/make-demo-gif.mjs",
     "set-repo": "node scripts/set-repo.mjs",
-    "verify": "npm run typecheck && npm run check:encoding && npm run check:hygiene && npm run check:performance && node scripts/check-links.mjs && npm run check:docs && npm run check:imports && npm run test:coverage && npm run build && node dist/cli.js . --fail-on high && npm pack --dry-run",
+    "verify": "npm run typecheck && npm run check:encoding && npm run check:hygiene && npm run check:performance && node scripts/check-links.mjs && npm run check:docs && npm run check:imports && npm run lint && npm run test:coverage && npm run build && node dist/cli.js . --fail-on high && npm pack --dry-run",
+    "lint": "eslint .",
+    "typecheck:compat": "tsc6 --noEmit",
     "prepublishOnly": "npm run build && npm run typecheck",
     "check:encoding": "node scripts/check-encoding.mjs",
     "check:docs": "node scripts/check-docs-claims.mjs",
@@ -54,8 +56,12 @@
     "web-tree-sitter": "^0.25.10"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/node": "^20.19.43",
-    "typescript": "^7.0.2"
+    "typescript7": "npm:typescript@^7.0.2",
+    "eslint": "^10.16.0",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-eslint": "^8.74.0"
   },
   "keywords": [
     "linter",

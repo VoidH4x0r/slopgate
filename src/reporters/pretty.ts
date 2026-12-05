@@ -34,6 +34,9 @@ function wrap(text: string, width: number): string[] {
 }
 
 function clean(text: string): string {
+  // Snippets come from scanned source, so they can contain terminal control
+  // characters; replacing them is the point, not a regex mistake.
+  // eslint-disable-next-line no-control-regex
   return text.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/g, '?');
 }
 

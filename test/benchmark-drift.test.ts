@@ -3,6 +3,9 @@ import test from 'node:test';
 
 const { compareResults } = await import(new URL('../scripts/check-benchmark-drift.mjs', import.meta.url).href);
 
+// The comparator under test is an untyped .mjs module, so the fixtures are
+// deliberately loose.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Json = Record<string, any>;
 
 function report(overrides: Json = {}): Json {

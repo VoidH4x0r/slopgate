@@ -132,7 +132,7 @@ function readJson(file) {
     return JSON.parse(readFileSync(file, 'utf8'));
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
-    throw new Error(`cannot read JSON from ${file}: ${reason}`);
+    throw new Error(`cannot read JSON from ${file}: ${reason}`, { cause: error });
   }
 }
 
