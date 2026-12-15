@@ -20,3 +20,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # CodeQL requires every github/codeql-action step in a workflow to use the
+    # same version; update init and analyze in one PR.
+    groups:
+      codeql-action:
+        patterns:
+          - "github/codeql-action/*"
